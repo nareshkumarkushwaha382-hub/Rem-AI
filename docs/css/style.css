@@ -382,3 +382,13 @@ dialog.sheet {
 @media (min-width: 880px) and (max-height: 760px) {
   #character { height: 76%; max-height: 500px; }
 }
+
+
+/* Refine the character silhouette without changing the artwork or animation layers */
+#character {
+  transform: scaleX(.88);
+  transform-origin: center bottom;
+}
+@media (max-width: 879px) {
+  #character { transform: scaleX(.9); }
+}
