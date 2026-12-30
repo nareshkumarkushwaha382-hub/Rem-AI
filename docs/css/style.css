@@ -366,3 +366,19 @@ dialog.sheet {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+
+/* Character sizing correction: keep Rem proportional to the stage on large screens */
+@media (min-width: 880px) {
+  .stage { overflow: hidden; }
+  #character {
+    height: min(80%, 590px);
+    max-height: 590px;
+    max-width: min(100%, 455px);
+    width: auto;
+    align-self: end;
+  }
+}
+@media (min-width: 880px) and (max-height: 760px) {
+  #character { height: 76%; max-height: 500px; }
+}
