@@ -45,7 +45,7 @@ export class Api {
   }
 
   health() { return this._req("GET", "/api/health", undefined, 15000); }
-  chat(message) { return this._req("POST", "/api/chat", { message }); }
+  chat(message) { return this._req("POST", "/api/chat", { message }, 100000); }
   history() { return this._req("GET", "/api/history"); }
   clearHistory() { return this._req("DELETE", "/api/history"); }
   memories() { return this._req("GET", "/api/memories"); }
