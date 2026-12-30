@@ -206,3 +206,163 @@ dialog.sheet[open] { display: flex; flex-direction: column; animation: up .22s e
   #rem-svg *, #rem-img { animation: none !important; }
 }
 .save-note { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: .9rem; z-index: 50; }
+
+
+/* Rem AI visual refresh: layered glass UI, balanced desktop stage and mobile-first controls */
+:root {
+  --sky-1: #f3f8ff;
+  --sky-2: #dcecff;
+  --sky-3: #a9d0ff;
+  --blue: #2867bd;
+  --blue-2: #438bdc;
+  --blue-3: #83bfff;
+  --ink: #19365f;
+  --muted: #6982a6;
+  --glass: rgba(255,255,255,.82);
+  --line: rgba(49,112,190,.16);
+  --radius: 24px;
+  --shadow: 0 18px 48px rgba(43,100,170,.14);
+}
+html { color-scheme: light; }
+body {
+  min-height: 100%;
+  background:
+    radial-gradient(ellipse at 14% 8%, rgba(255,255,255,.98) 0 7%, transparent 7.5%),
+    radial-gradient(ellipse at 84% 17%, rgba(255,255,255,.72) 0 4%, transparent 4.5%),
+    radial-gradient(ellipse at 50% 100%, rgba(255,255,255,.8), transparent 48%),
+    linear-gradient(145deg,#b7d9ff 0%,#d9ebff 46%,#f4f9ff 100%);
+  background-attachment: fixed;
+}
+#app { width: min(100%, 1500px); }
+.topbar {
+  min-height: 68px;
+  padding: 12px clamp(14px,2.4vw,34px);
+  gap: 12px;
+}
+.brand { font-size: clamp(1.25rem,2vw,1.55rem); letter-spacing: -.025em; }
+.brand small { font-size: .78rem; letter-spacing: 0; }
+.status, .icon-btn {
+  border: 1px solid rgba(255,255,255,.85);
+  background: rgba(255,255,255,.68);
+  box-shadow: 0 5px 18px rgba(48,105,170,.10);
+  backdrop-filter: blur(14px);
+}
+.icon-btn { width: 46px; height: 46px; border-radius: 16px; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
+.icon-btn:hover { transform: translateY(-2px); background: #fff; box-shadow: 0 9px 22px rgba(48,105,170,.16); }
+main { padding: 4px clamp(12px,2vw,26px) clamp(12px,2vw,24px); gap: clamp(12px,1.8vw,24px); }
+.stage {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 42%;
+  min-height: 240px;
+  max-height: none;
+  overflow: hidden;
+  border-radius: 30px;
+}
+.stage::before {
+  inset: 5% 5% 0;
+  border-radius: 48% 48% 30px 30px;
+  background:
+    radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.98) 0%,rgba(255,255,255,.74) 42%,rgba(255,255,255,.12) 72%,transparent 74%);
+  filter: drop-shadow(0 16px 35px rgba(72,139,208,.08));
+}
+.stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 68%;
+  height: 16%;
+  bottom: 2%;
+  left: 16%;
+  border-radius: 50%;
+  background: rgba(79,145,211,.12);
+  filter: blur(22px);
+}
+#character { height: 94%; width: auto; max-width: 96%; align-self: end; filter: drop-shadow(0 12px 18px rgba(42,102,174,.10)); }
+.panel {
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 26px;
+  background: rgba(250,253,255,.78);
+  box-shadow: 0 20px 55px rgba(48,103,165,.15), inset 0 1px 0 rgba(255,255,255,.9);
+  backdrop-filter: blur(18px);
+}
+#messages { padding: clamp(14px,1.6vw,24px); gap: 12px; }
+.msg {
+  max-width: min(88%, 620px);
+  padding: 12px 16px;
+  border-radius: 19px;
+  line-height: 1.5;
+  box-shadow: 0 3px 12px rgba(39,86,145,.045);
+}
+.msg.rem { border-color: rgba(75,132,194,.13); border-bottom-left-radius: 7px; }
+.msg.user { background: linear-gradient(135deg,#579ce8,#2f72c9); border-bottom-right-radius: 7px; box-shadow: 0 7px 18px rgba(47,111,208,.18); }
+.msg.system { background: #fff5f6; }
+.composer {
+  gap: 10px;
+  padding: 12px;
+  background: rgba(255,255,255,.84);
+  border-top-color: rgba(66,124,185,.12);
+}
+.composer input[type=text] {
+  height: 52px;
+  border-radius: 18px;
+  padding: 0 18px;
+  border-color: rgba(67,126,190,.17);
+  background: #fff;
+  box-shadow: inset 0 1px 3px rgba(35,75,125,.035);
+}
+.composer input[type=text]:focus { outline: 3px solid rgba(67,139,220,.22); border-color: var(--blue-2); }
+.mic, .send { width: 52px; height: 52px; transition: transform .16s ease, filter .16s ease; }
+.mic:hover, .send:hover { transform: translateY(-2px); filter: brightness(1.04); }
+button.btn { border-radius: 13px; transition: transform .16s ease, box-shadow .16s ease; }
+button.btn:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(47,111,208,.10); }
+dialog.sheet {
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 26px 26px 0 0;
+  background: rgba(248,252,255,.97);
+  backdrop-filter: blur(20px);
+}
+.sheet-head { padding: 18px 20px 10px; }
+.sheet-body { padding: 8px 20px 24px; }
+.field input:focus, .field select:focus, .row input:focus { outline: 3px solid rgba(67,139,220,.18); border-color: var(--blue-2); }
+:focus-visible { outline: 3px solid rgba(40,103,189,.42); outline-offset: 3px; }
+.save-note { bottom: max(90px, env(safe-area-inset-bottom)); box-shadow: 0 8px 26px rgba(23,51,95,.2); }
+
+@media (min-width: 880px) {
+  main { flex-direction: row; align-items: stretch; }
+  .stage { flex: 0 1 43%; min-width: 0; }
+  .panel { flex: 1 1 57%; min-width: 0; }
+}
+@media (max-width: 879px) {
+  #app { height: 100dvh; min-height: 0; }
+  .topbar { min-height: 58px; padding-top: max(8px, env(safe-area-inset-top)); }
+  main { flex-direction: column; gap: 9px; padding-bottom: max(9px, env(safe-area-inset-bottom)); }
+  .stage { flex: 0 0 clamp(190px, 34dvh, 310px); min-height: 0; max-height: 36dvh; }
+  #character { height: 100%; }
+  .panel { flex: 1 1 0; min-height: 0; border-radius: 22px; }
+  #messages { padding: 12px; }
+  .msg { max-width: 91%; font-size: .96rem; }
+  .composer { padding: 9px; gap: 8px; }
+  .composer input[type=text] { height: 48px; padding: 0 14px; font-size: 16px; }
+  .mic, .send { width: 46px; height: 46px; }
+  .hint { padding-bottom: 5px; }
+}
+@media (max-width: 420px) {
+  .topbar { gap: 7px; }
+  .brand { font-size: 1.15rem; }
+  .brand small { font-size: .68rem; margin-left: 4px; }
+  .icon-btn { width: 40px; height: 40px; border-radius: 13px; }
+  .status { min-height: 32px; padding: 5px 9px; font-size: .78rem; }
+  .stage { flex-basis: clamp(170px, 30dvh, 250px); }
+  .composer { gap: 6px; padding: 8px; }
+  .mic, .send { width: 43px; height: 43px; }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .topbar { min-height: 52px; padding-top: 5px; padding-bottom: 5px; }
+  main { flex-direction: row; }
+  .stage { flex: 0 0 36%; min-height: 0; max-height: none; }
+  .panel { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
