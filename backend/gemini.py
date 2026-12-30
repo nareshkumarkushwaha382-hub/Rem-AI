@@ -91,7 +91,7 @@ def generate_reply(settings: dict, memories: list[dict], history: list[dict], us
     }
     try:
         resp = requests.post(
-            url, json=body, timeout=40,
+            url, json=body, timeout=90,
             headers={"x-goog-api-key": key, "Content-Type": "application/json"},
         )
     except requests.RequestException as exc:
